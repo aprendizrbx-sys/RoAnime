@@ -200,6 +200,7 @@ node tests/retarget.test.mjs      # solver tests (Node.js 18+)
 | The page is blank or the model is missing | Check your internet connection on first launch (CDN scripts), then hard-refresh with `Ctrl+F5`. |
 | "ffmpeg not found" when dropping a GIF | Install FFmpeg (`winget install Gyan.FFmpeg`) or set `ROANIME_FFMPEG`. |
 | "yt-dlp is not installed" | `python -m pip install --user "yt-dlp[default]"` |
+| "yt-dlp is not installed" even though it is | The server must run in the same Python, with the same user folders, as the install. Some sandboxed terminals (for example inside AI coding apps) hide `%APPDATA%`, so user-installed packages vanish. Start RoAnime from a normal window (double-click `Start RoAnime.cmd`), or install without `--user`. |
 | "RGBMocap not found" | Install it to `C:\RGBMoCap`, or set `ROANIME_MOCAP_DIR`. |
 | RGBMocap install fails with `WinError 3` / `206` | The path is too long. Clone it to a short folder like `C:\RGBMoCap`. |
 | Port 8765 is in use | `python server.py 9000` |

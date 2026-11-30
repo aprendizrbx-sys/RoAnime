@@ -34,6 +34,9 @@ python server.py
   `--no-browser` to skip opening it.
 - Verify: `GET http://127.0.0.1:8765/api/info` returns JSON with `inbox` and `exports`.
 - On Windows the user can later just double-click **`Start RoAnime.cmd`**.
+- **Start the server in a normal window**, not in a sandboxed agent terminal: on Windows run
+  `Start-Process "<RoAnime folder>\Start RoAnime.cmd"`. Some agent terminals virtualize `%APPDATA%`, which hides
+  user-installed packages (yt-dlp) from the server even when `pip` reports them installed.
 
 Tell the user the core app is ready: drag a video onto the page to get an R6 animation.
 
