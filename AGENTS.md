@@ -48,6 +48,8 @@ Tell the user the core app is ready: drag a video onto the page to get an R6 ani
 | **Node.js 18+** | running the tests (developers only) | `winget install OpenJS.NodeJS.LTS`, then `node tests/retarget.test.mjs` |
 
 ### ⚠ RGBMocap (high-quality engine)
+> **Currently disabled in the app ("coming soon").** Don't install it unless the user explicitly asks to prepare for it.
+
 [RGBMocap](https://github.com/toyxyz/toyxyz_RGBMocap) gives much better motion (world-space GVHMR / ExMR,
 foot contacts). It is **large**: Windows 10/11, an **NVIDIA GPU with CUDA**, Git, and roughly **30+ GB** of disk
 for its runtimes, plus model weights. **Ask the user before installing it.** If they agree:

@@ -99,6 +99,10 @@ next time.
 
 ## Two motion engines
 
+> [!NOTE]
+> **RGBMocap support is still being worked on.** For now its buttons in the app show a *coming soon* message;
+> use the Built-in AI engine. The setup below is kept for when it returns.
+
 | Engine | How it works | Quality |
 |---|---|---|
 | **Built-in AI** (default) | [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) (Lite / Full / Heavy) runs in the browser, then the R6 retargeter solves each joint. Fully automatic. | Good for most moves. No finger data; root depth is estimated. |

@@ -713,7 +713,11 @@ addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging"); [...(e.dataTransfer?.files || [])].forEach(importFile); });
 $("btnBrowse").onclick = () => $("fileInput").click();
 $("fileInput").onchange = (e) => { [...e.target.files].forEach(importFile); e.target.value = ""; };
+// RGBMocap support is still being worked on: its buttons only say so for now (set to true to turn it back on)
+const RGBMOCAP_READY = false;
+const RGBMOCAP_SOON = "RGBMocap support is still being worked on. Coming soon! Use Built-in AI for now.";
 document.querySelectorAll("#engineSeg button").forEach((b) => b.onclick = () => {
+  if (b.dataset.engine === "rgbmocap" && !RGBMOCAP_READY) { toast(RGBMOCAP_SOON, 4500); return; }
   S.engine = b.dataset.engine; document.querySelectorAll("#engineSeg button").forEach((o) => o.classList.toggle("on", o === b));
   $("builtinOpts").classList.toggle("hidden", S.engine !== "builtin");
 });
@@ -743,7 +747,7 @@ async function importInbox(f, auto) {
 }
 fetch("/api/info").then((r) => r.json()).then((j) => { $("inboxPath").textContent = j.inbox; S.paths = j; }).catch(() => {});
 $("btnCopyInbox").onclick = () => navigator.clipboard.writeText($("inboxPath").textContent).then(() => toast("Inbox path copied"));
-$("btnLaunchMocap").onclick = async () => { try { const j = await (await fetch("/api/launch-mocap", { method: "POST" })).json(); toast(j.ok ? "Opening RGBMocap…" : j.error, 6000); } catch { toast("Server offline"); } };
+$("btnLaunchMocap").onclick = async () => { if (!RGBMOCAP_READY) { toast(RGBMOCAP_SOON, 4500); return; } try { const j = await (await fetch("/api/launch-mocap", { method: "POST" })).json(); toast(j.ok ? "Opening RGBMocap…" : j.error, 6000); } catch { toast("Server offline"); } };
 pollInbox(); setInterval(pollInbox, 3000);
 
 // ======================= export =======================
