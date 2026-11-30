@@ -162,7 +162,11 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json({"ok": False, "error": f"RGBMocap not found at {MOCAP_DIR}. Set ROANIME_MOCAP_DIR or run setup."})
             if not (MOCAP_DIR / "runtime" / "python.exe").is_file():
                 return self._json({"ok": False, "error": "RGBMocap is not installed yet - run install.cmd in " + str(MOCAP_DIR)})
-            subprocess.Popen(["cmd.exe", "/c", "start", "RGBMocap", "/D", str(MOCAP_DIR), str(launcher)], cwd=str(MOCAP_DIR))
+            # Run the launcher in its own console window. (The old `start RGBMocap /D ...` form broke: `start`
+            # only takes its first argument as a window title when quoted, so the /D path and the launcher
+            # were passed on to RGBMocap as unknown arguments.)
+            subprocess.Popen(["cmd.exe", "/c", str(launcher)], cwd=str(MOCAP_DIR),
+                             creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
             return self._json({"ok": True})
         if u.path == "/api/gif-to-mp4":
             try:
